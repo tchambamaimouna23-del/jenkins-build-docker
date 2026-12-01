@@ -14,7 +14,7 @@ node {
 
             sh 'docker ps'
 
-            sh 'curl http://localhost:8085'
+            sh 'curl http://192.168.231.130:8085'
         }
     }
 }
