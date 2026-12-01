@@ -1,3 +1,4 @@
+
 node {
     def app
 
@@ -6,15 +7,22 @@ node {
     }
 
     stage('Build image') {
-        app = docker.build("mouna/nginx")
+        app = docker.build("registry.gitlab.com/tchambamaimouna23/presentations-jenkins:latest")
     }
 
     stage('Run image') {
-        docker.image('mouna/nginx').withRun('-p 8085:80') { c ->
+        app.withRun('-p 8085:80') { c ->
 
             sh 'docker ps'
 
             sh 'curl http://192.168.231.130:8085'
         }
     }
+
+    stage('Push image') {
+        docker.withRegistry('https://registry.gitlab.com', 'reg1') {
+            app.push()
+        }
+    }
 }
+
