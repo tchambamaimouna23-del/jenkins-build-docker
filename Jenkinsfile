@@ -10,7 +10,7 @@ node {
     }
 
     stage('Run image') {
-        docker.image('mouna/nginx').withRun('-p 80:80') { c ->
+        docker.image('mouna/nginx').withRun('-p 8085:80') { c ->
 
             sh 'docker ps'
 
