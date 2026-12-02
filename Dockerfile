@@ -1,5 +1,7 @@
-FROM nginx:latest
+FROM tomcat
 
-RUN sed -i 's/nginx/mouna/g' /usr/share/nginx/html/index.html
+COPY target/hello-world-war-1.0.0.war /usr/local/tomcat/webapps/ROOT.war
 
-EXPOSE 8085
+COPY target/hello-world-war-1.0.0/ /usr/local/tomcat/webapps/ROOT
+
+EXPOSE 8087
