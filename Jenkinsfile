@@ -15,8 +15,9 @@ node {
     }
 
     stage('Run image') {
-        app.withRun('-p 8085:80') { c ->
+        app.withRun('-p 8085:8080') { c ->
             sh 'docker ps'
+            sh 'sleep 20'
             sh 'curl http://192.168.231.130:8085'
         }
     }
