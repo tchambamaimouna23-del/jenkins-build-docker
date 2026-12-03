@@ -1,9 +1,9 @@
 
-node {
-    def app
-    def imageTag = "version-${env.BUILD_NUMBER}"
-    def registryProjet = 'registry.gitlab.com/tchambamaimouna23/presentations-jenkins/wartest'
+def app
+def imageTag = "version-${env.BUILD_NUMBER}"
+def registryProjet = 'registry.gitlab.com/tchambamaimouna23/presentations-jenkins/wartest'
 
+node {
     stage('Clone') {
         checkout scm
     }
