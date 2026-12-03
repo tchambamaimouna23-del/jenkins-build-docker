@@ -1,24 +1,24 @@
 
 
+
 node {
     def app
     def imageTag = "version-${env.BUILD_NUMBER}"
+    def registryProjet = 'registry.gitlab.com/tchambamaimouna23/presentations-jenkins/wartest'
 
     stage('Clone') {
         checkout scm
     }
 
     stage('Build image') {
-        app = docker.build(
-            "registry.gitlab.com/tchambamaimouna23/presentations-jenkins:${imageTag}"
-        )
+        app = docker.build("${registryProjet}:${imageTag}")
     }
 
     stage('Run image') {
-        app.withRun('-p 8085:8080') { c ->
+        app.withRun("--name run-${env.BUILD_NUMBER} -p 8082:8080") { c ->
             sh 'docker ps'
-            sh 'sleep 20'
-            sh 'curl http://192.168.231.130:8085'
+            sh 'sleep 30'
+            sh 'curl http://127.0.0.1:8082'
         }
     }
 
