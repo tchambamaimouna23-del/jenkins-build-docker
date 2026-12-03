@@ -15,10 +15,10 @@ node {
     }
 
     stage('Run image') {
-        app.withRun("--name run-${env.BUILD_NUMBER} -p 8082:8080") { c ->
+        app.withRun("--name run-${env.BUILD_NUMBER} -p 8085:8080") { c ->
             sh 'docker ps'
             sh 'sleep 30'
-            sh 'curl http://127.0.0.1:8082'
+            sh 'curl http://127.0.0.1:8085'
         }
     }
 
